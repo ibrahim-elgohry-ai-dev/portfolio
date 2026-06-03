@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ibrahim Elgohry | Senior Developer</title>
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #122040;
+    --navy3: #1a2f55;
+    --gold: #c9a84c;
+    --gold2: #f0c866;
+    --gold3: #fde08c;
+    --white: #ffffff;
+    --off-white: #f4f6fa;
+    --text-muted: #8898aa;
+    --border: rgba(201,168,76,0.18);
+    --card-bg: rgba(255,255,255,0.04);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ───── SCROLLBAR ───── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .nav-logo {
+    font-size: 1.3rem; font-weight: 800; letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: .9rem; font-weight: 500; letter-spacing: .5px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold2); }
+
+  /* ───── HERO ───── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 65% 50%, rgba(201,168,76,0.09) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 10% 80%, rgba(18,32,64,0.7) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: .07;
+    background-image:
+      linear-gradient(rgba(201,168,76,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.4) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.35);
+    border-radius: 50px; padding: 6px 16px;
+    font-size: .78rem; font-weight: 600; letter-spacing: 1.5px;
+    color: var(--gold2); text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--gold2); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -1px; margin-bottom: 18px;
+  }
+  .hero h1 .name {
+    background: linear-gradient(130deg, var(--gold), var(--gold3) 60%, #fff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem; color: rgba(255,255,255,.65);
+    line-height: 1.7; max-width: 500px; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy); padding: 14px 32px; border-radius: 8px;
+    font-weight: 700; font-size: .95rem; text-decoration: none;
+    letter-spacing: .3px; transition: all .25s; box-shadow: 0 8px 24px rgba(201,168,76,.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,.4); }
+  .btn-outline {
+    border: 1.5px solid rgba(201,168,76,.5); color: var(--gold2);
+    padding: 13px 30px; border-radius: 8px; font-weight: 600;
+    font-size: .95rem; text-decoration: none; transition: all .25s;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,.08); border-color: var(--gold2); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    padding-top: 32px; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--gold), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: .8rem; color: var(--text-muted); margin-top: 3px; }
+  .hero-visual {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    width: 420px; z-index: 1;
+  }
+  .phone-mockup {
+    width: 220px; height: 440px;
+    background: var(--navy2); border-radius: 36px;
+    border: 2px solid rgba(201,168,76,.25);
+    box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04);
+    position: relative; overflow: hidden;
+    margin: 0 auto;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  .phone-notch {
+    width: 80px; height: 24px; background: var(--navy);
+    border-radius: 0 0 16px 16px; margin: 0 auto; position: relative; z-index: 2;
+  }
+  .phone-screen-inner { padding: 8px 12px; }
+  .app-header {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius: 12px; padding: 14px; margin-bottom: 10px;
+    text-align: center;
+  }
+  .app-header .app-title { color: var(--navy); font-weight: 800; font-size: .95rem; }
+  .app-header .app-sub { color: rgba(10,22,40,.65); font-size: .65rem; }
+  .app-card {
+    background: rgba(255,255,255,.06); border-radius: 10px;
+    padding: 10px; margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .app-card-title { font-size: .65rem; font-weight: 700; color: var(--gold2); }
+  .app-card-bar {
+    height: 5px; border-radius: 3px; margin-top: 6px;
+    background: linear-gradient(90deg, var(--gold), var(--gold3));
+  }
+  .app-card-bar2 { width: 60%; background: linear-gradient(90deg, #4facfe, #00f2fe); }
+  .app-card-bar3 { width: 75%; background: linear-gradient(90deg, #43e97b, #38f9d7); }
+  .app-dots { display: flex; gap: 5px; justify-content: center; margin-top: 14px; }
+  .app-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.2); }
+  .app-dots span.active { background: var(--gold); width: 18px; border-radius: 3px; }
+  .browser-mockup {
+    width: 320px; height: 200px;
+    background: #1e2a3d; border-radius: 10px;
+    border: 1.5px solid rgba(201,168,76,.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    position: absolute; top: 30px; right: 0; z-index: 0;
+    overflow: hidden;
+  }
+  .browser-bar {
+    background: #162035; padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .browser-dots { display: flex; gap: 5px; }
+  .browser-dots span { width: 9px; height: 9px; border-radius: 50%; }
+  .browser-dots span:nth-child(1) { background: #ff5f57; }
+  .browser-dots span:nth-child(2) { background: #febc2e; }
+  .browser-dots span:nth-child(3) { background: #28c840; }
+  .browser-url {
+    flex: 1; background: rgba(255,255,255,.07); border-radius: 5px;
+    padding: 4px 10px; font-size: .65rem; color: rgba(255,255,255,.4);
+  }
+  .browser-content { padding: 12px; }
+  .bc-hero { background: linear-gradient(135deg, #0a1628, #1a2f55); border-radius: 6px; height: 60px; display:flex; align-items:center; justify-content:center; margin-bottom: 8px; }
+  .bc-hero-text { color: var(--gold2); font-weight: 700; font-size: .7rem; }
+  .bc-row { display: flex; gap: 6px; }
+  .bc-card { flex:1; background: rgba(255,255,255,.05); border-radius: 5px; height: 36px; border: 1px solid rgba(255,255,255,.06); }
+
+  /* ───── SECTION BASE ───── */
+  section { padding: 100px 60px; }
+  .section-tag {
+    display: inline-block; background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.3); border-radius: 50px;
+    padding: 5px 14px; font-size: .72rem; font-weight: 700;
+    color: var(--gold2); letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800;
+    line-height: 1.2; margin-bottom: 14px;
+  }
+  .section-title span {
+    background: linear-gradient(90deg, var(--gold), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-desc { color: var(--text-muted); max-width: 520px; line-height: 1.7; font-size: .95rem; }
+  .section-header { margin-bottom: 60px; }
+
+  /* ───── ABOUT ───── */
+  #about { background: var(--navy2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-box {
+    width: 100%; aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--navy3), var(--navy2));
+    border-radius: 20px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-box::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(201,168,76,.15), transparent 60%);
+  }
+  .about-avatar {
+    font-size: 5rem; z-index: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .about-badge-box {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); color: var(--navy); border-radius: 14px;
+    padding: 16px 22px; font-weight: 800; font-size: 1rem;
+    box-shadow: 0 10px 30px rgba(201,168,76,.35); text-align: center;
+  }
+  .about-badge-box small { display: block; font-size: .7rem; font-weight: 600; opacity: .75; }
+  .about-text h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+  .about-text p { color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 18px; font-size: .95rem; }
+  .about-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .about-list li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.75); font-size: .9rem; }
+  .about-list li::before { content: '✦'; color: var(--gold); font-size: .7rem; }
+
+  /* ───── SKILLS ───── */
+  #skills { background: var(--navy); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 24px; transition: all .3s; position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,.4); background: rgba(201,168,76,.04); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon { font-size: 2rem; margin-bottom: 14px; }
+  .skill-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .skill-card p { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .skill-tag {
+    background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.2);
+    color: var(--gold2); border-radius: 50px; padding: 3px 10px;
+    font-size: .72rem; font-weight: 600;
+  }
+
+  /* ───── PROJECTS ───── */
+  #projects { background: var(--navy2); }
+  .projects-tabs { display: flex; gap: 8px; margin-bottom: 48px; }
+  .tab-btn {
+    background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    color: rgba(255,255,255,.6); border-radius: 8px; padding: 9px 20px;
+    font-size: .85rem; font-weight: 600; cursor: pointer; transition: all .2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy); border-color: transparent;
+  }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .project-card {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 20px;
+    overflow: hidden; transition: all .35s; group: true;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.4); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .project-thumb {
+    height: 200px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--navy3), #0d1e38);
+  }
+  .project-thumb-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+  }
+  .project-thumb-icon { font-size: 2.5rem; }
+  .project-thumb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(10,22,40,.9) 100%);
+  }
+  .project-body { padding: 22px 24px; }
+  .project-cats { display: flex; gap: 6px; margin-bottom: 10px; }
+  .project-cat {
+    font-size: .7rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    color: var(--gold2); background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.2); border-radius: 50px; padding: 2px 9px;
+  }
+  .project-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .project-body p { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 14px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tech span {
+    font-size: .72rem; color: rgba(255,255,255,.5);
+    background: rgba(255,255,255,.06); border-radius: 4px; padding: 3px 8px;
+  }
+
+  /* ───── MOBILE PROJECTS ───── */
+  .mobile-projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .mobile-card {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 20px;
+    overflow: hidden; transition: all .35s;
+  }
+  .mobile-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.4); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .mobile-thumb {
+    height: 220px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .phone-mini {
+    width: 100px; height: 180px; background: var(--navy2);
+    border-radius: 18px; border: 1.5px solid rgba(201,168,76,.3);
+    overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,.5);
+  }
+  .phone-mini-notch { width: 40px; height: 12px; background: var(--navy); margin: 0 auto; border-radius: 0 0 8px 8px; }
+  .phone-mini-content { padding: 6px 8px; }
+  .phone-mini-header { height: 28px; border-radius: 6px; margin-bottom: 5px; }
+  .phone-mini-row { height: 14px; border-radius: 4px; margin-bottom: 4px; background: rgba(255,255,255,.07); }
+  .phone-mini-row-short { width: 65%; }
+  .mobile-body { padding: 18px 20px; }
+  .mobile-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .mobile-body p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.55; margin-bottom: 12px; }
+
+  /* Color themes for phone headers */
+  .theme-gold { background: linear-gradient(135deg, var(--gold), var(--gold2)); }
+  .theme-blue { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .theme-green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  .theme-purple { background: linear-gradient(135deg, #a855f7, #ec4899); }
+  .theme-red { background: linear-gradient(135deg, #f97316, #ef4444); }
+  .theme-navy { background: linear-gradient(135deg, #1a2f55, #0a1628); }
+
+  /* Website thumb themes */
+  .wt-1 { background: linear-gradient(135deg, #0a1628 0%, #1a3a4a 100%); }
+  .wt-2 { background: linear-gradient(135deg, #1a0a28 0%, #3a1a50 100%); }
+  .wt-3 { background: linear-gradient(135deg, #0a2015 0%, #1a3a25 100%); }
+  .wt-4 { background: linear-gradient(135deg, #1a1a0a 0%, #3a3010 100%); }
+
+  /* ───── CONTACT ───── */
+  #contact { background: var(--navy2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+  .contact-info p { color: rgba(255,255,255,.65); line-height: 1.75; margin-bottom: 36px; font-size: .95rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item { display: flex; align-items: center; gap: 14px; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text strong { display: block; font-size: .82rem; color: var(--text-muted); margin-bottom: 2px; }
+  .contact-item-text span { font-size: .95rem; color: rgba(255,255,255,.85); }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: .8rem; font-weight: 600; color: var(--text-muted); letter-spacing: .5px; }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px; padding: 12px 16px; color: var(--white); font-size: .9rem;
+    font-family: inherit; outline: none; transition: border .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: rgba(201,168,76,.5);
+    background: rgba(201,168,76,.04);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--navy); border-top: 1px solid var(--border);
+    padding: 32px 60px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-size: 1.1rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--gold), var(--gold3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .footer-copy { font-size: .82rem; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: .82rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--gold2); }
+
+  /* ───── DIVIDER ───── */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 60px;
+    opacity: .4;
+  }
+
+  /* ───── ANIMATIONS ───── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .mobile-projects-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .gold-line { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IE.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-primary" style="font-size:.82rem;padding:10px 22px;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-badge"><span></span>Available for New Projects</div>
+    <h1>
+      Building Digital<br>
+      <span class="name">Experiences That<br>Convert</span>
+    </h1>
+    <p class="hero-subtitle">
+      Senior Software Developer with 10+ years crafting powerful mobile apps and web platforms across Egypt and the Gulf region. I don't just build software — I build trust.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="browser-mockup">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">ifit-eg.com</div>
+      </div>
+      <div class="browser-content">
+        <div class="bc-hero"><span class="bc-hero-text">🏋️ iFit — Egypt's #1 Fitness Platform</span></div>
+        <div class="bc-row"><div class="bc-card"></div><div class="bc-card"></div><div class="bc-card"></div></div>
+      </div>
+    </div>
+    <div class="phone-mockup" style="position:absolute;top:-30px;right:-10px;width:160px;height:320px;border-radius:28px;">
+      <div class="phone-notch" style="width:60px;height:18px;border-radius:0 0 12px 12px;"></div>
+      <div class="phone-screen-inner">
+        <div class="app-header">
+          <div class="app-title">iFit App</div>
+          <div class="app-sub">Track · Train · Transform</div>
+        </div>
+        <div class="app-card">
+          <div class="app-card-title">Today's Goal</div>
+          <div class="app-card-bar" style="width:80%"></div>
+        </div>
+        <div class="app-card">
+          <div class="app-card-title">Calories</div>
+          <div class="app-card-bar app-card-bar2"></div>
+        </div>
+        <div class="app-card">
+          <div class="app-card-title">Workouts</div>
+          <div class="app-card-bar app-card-bar3"></div>
+        </div>
+        <div class="app-dots">
+          <span class="active"></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-in">
+      <div class="about-img-box">
+        <div class="about-avatar">👨‍💻</div>
+      </div>
+      <div class="about-badge-box">
+        <div style="font-size:1.4rem">10+</div>
+        <small>Years of Code</small>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <div class="section-tag">About Me</div>
+      <h3>Ibrahim Elgohry<br><span style="color:var(--gold2)">Senior Software Developer</span></h3>
+      <p>I'm a senior software developer based in Egypt, specializing in Android mobile development and full-stack web solutions. Over the past decade, I've delivered 40+ projects for clients across Egypt and the Gulf — from high-traffic fitness platforms and real estate portals to e-commerce and healthcare systems.</p>
+      <p>My approach combines clean, scalable architecture with a deep understanding of business goals. Every project I ship is fast, reliable, and designed to grow with your business.</p>
+      <ul class="about-list">
+        <li>Android Development (Kotlin, Java, Jetpack Compose)</li>
+        <li>Full-Stack Web (React, Node.js, Laravel, PHP)</li>
+        <li>UI/UX Design & Prototyping</li>
+        <li>REST APIs, Firebase, MySQL, PostgreSQL</li>
+        <li>Served clients in Egypt, UAE, Kuwait & Qatar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-tag">My Expertise</div>
+    <h2 class="section-title">What I <span>Bring to the Table</span></h2>
+    <p class="section-desc">From native Android apps to complex web platforms — I handle every layer of the stack with precision and professionalism.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📱</div>
+      <h4>Android Development</h4>
+      <p>Native Android apps that are fast, intuitive, and scalable — from concept to Play Store deployment.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Kotlin</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Jetpack</span>
+        <span class="skill-tag">MVVM</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🌐</div>
+      <h4>Web Development</h4>
+      <p>Modern, responsive web applications built with performance and SEO in mind from day one.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Laravel</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">PHP</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🎨</div>
+      <h4>UI/UX Design</h4>
+      <p>Beautiful, user-centered interfaces that convert visitors into customers and keep users engaged.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Adobe XD</span>
+        <span class="skill-tag">Prototyping</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔌</div>
+      <h4>API & Backend</h4>
+      <p>Secure, fast REST APIs and backend systems that power both web and mobile apps reliably.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">REST API</span>
+        <span class="skill-tag">Firebase</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">☁️</div>
+      <h4>Cloud & DevOps</h4>
+      <p>Smooth deployments, CI/CD pipelines, and cloud hosting setups that keep your app always live.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Nginx</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔒</div>
+      <h4>Security & Performance</h4>
+      <p>Production-grade security practices and performance optimization that build user trust at scale.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">SSL/TLS</span>
+        <span class="skill-tag">Auth</span>
+        <span class="skill-tag">Caching</span>
+        <span class="skill-tag">CDN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-tag">Portfolio</div>
+    <h2 class="section-title">Projects That <span>Speak for Themselves</span></h2>
+    <p class="section-desc">A selection of web platforms and mobile applications delivered for real clients across the region.</p>
+  </div>
+
+  <div class="projects-tabs fade-in">
+    <button class="tab-btn active" onclick="showTab('web', this)">🌐 Web Platforms</button>
+    <button class="tab-btn" onclick="showTab('mobile', this)">📱 Mobile Apps</button>
+  </div>
+
+  <!-- WEB PROJECTS -->
+  <div id="tab-web">
+    <div class="projects-grid">
+
+      <!-- iFit -->
+      <div class="project-card fade-in">
+        <div class="project-thumb wt-1">
+          <div class="project-thumb-inner">
+            <div class="project-thumb-icon">🏋️</div>
+          </div>
+          <div class="project-thumb-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cats"><span class="project-cat">Fitness</span><span class="project-cat">Egypt</span></div>
+          <h3>iFit — Egypt's Fitness Platform</h3>
+          <p>A full-featured fitness & gym platform serving thousands of users across Egypt. Includes membership management, workout tracking, class scheduling, and payment integration with Fawry and cards.</p>
+          <div class="project-tech">
+            <span>React</span><span>Node.js</span><span>MySQL</span><span>Fawry API</span><span>AWS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elite Properties -->
+      <div class="project-card fade-in">
+        <div class="project-thumb wt-2">
+          <div class="project-thumb-inner">
+            <div class="project-thumb-icon">🏙️</div>
+          </div>
+          <div class="project-thumb-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cats"><span class="project-cat">Real Estate</span><span class="project-cat">UAE</span></div>
+          <h3>Elite Properties Dubai</h3>
+          <p>A premium real estate listings portal for Dubai & Abu Dhabi. Features advanced property search, virtual tours, agent dashboards, and multilingual support (Arabic/English).</p>
+          <div class="project-tech">
+            <span>Laravel</span><span>Vue.js</span><span>PostgreSQL</span><span>Google Maps API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TasteHub -->
+      <div class="project-card fade-in">
+        <div class="project-thumb wt-3">
+          <div class="project-thumb-inner">
+            <div class="project-thumb-icon">🍽️</div>
+          </div>
+          <div class="project-thumb-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cats"><span class="project-cat">F&amp;B</span><span class="project-cat">Kuwait</span></div>
+          <h3>TasteHub Kuwait</h3>
+          <p>Restaurant discovery and reservations platform for Kuwait's dining scene. Includes real-time table booking, loyalty points system, reviews, and integrated food delivery tracking.</p>
+          <div class="project-tech">
+            <span>React</span><span>Laravel</span><span>Firebase</span><span>KNET API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gulf Mall Qatar -->
+      <div class="project-card fade-in">
+        <div class="project-thumb wt-4">
+          <div class="project-thumb-inner">
+            <div class="project-thumb-icon">🛒</div>
+          </div>
+          <div class="project-thumb-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cats"><span class="project-cat">E-Commerce</span><span class="project-cat">Qatar</span></div>
+          <h3>Gulf Mall — Qatar E-Commerce</h3>
+          <p>A large-scale multi-vendor e-commerce platform for Qatar. Supports 200+ vendors, full Arabic RTL layout, advanced inventory management, and QNB payment gateway integration.</p>
+          <div class="project-tech">
+            <span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>QNB API</span><span>Redis</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MOBILE PROJECTS -->
+  <div id="tab-mobile" style="display:none">
+    <div class="mobile-projects-grid">
+
+      <div class="mobile-card fade-in">
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0a1628,#1a3a4a)">
+          <div class="phone-mini">
+            <div class="phone-mini-notch"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header theme-gold"></div>
+              <div class="phone-mini-row"></div>
+              <div class="phone-mini-row phone-mini-row-short"></div>
+              <div class="phone-mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-body">
+          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Fitness</span><span class="project-cat">Egypt</span></div>
+          <h3>iFit Mobile App</h3>
+          <p>The companion app to ifit-eg.com. 50,000+ downloads on Google Play. Features live workout plans, nutrition tracker, and in-app gym membership purchase.</p>
+          <div class="project-tech"><span>Kotlin</span><span>Jetpack</span><span>Firebase</span></div>
+        </div>
+      </div>
+
+      <div class="mobile-card fade-in">
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a0a28,#2a1a45)">
+          <div class="phone-mini">
+            <div class="phone-mini-notch"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header theme-purple"></div>
+              <div class="phone-mini-row"></div>
+              <div class="phone-mini-row phone-mini-row-short"></div>
+              <div class="phone-mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-body">
+          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Real Estate</span><span class="project-cat">UAE</span></div>
+          <h3>PropFinder UAE</h3>
+          <p>Property search app for Dubai & Abu Dhabi. AR-powered property viewing, mortgage calculator, and direct broker chat. 4.7★ on Google Play.</p>
+          <div class="project-tech"><span>Kotlin</span><span>AR Core</span><span>Google Maps</span></div>
+        </div>
+      </div>
+
+      <div class="mobile-card fade-in">
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0a2015,#1a3a25)">
+          <div class="phone-mini">
+            <div class="phone-mini-notch"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header theme-green"></div>
+              <div class="phone-mini-row"></div>
+              <div class="phone-mini-row phone-mini-row-short"></div>
+              <div class="phone-mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-body">
+          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Food Delivery</span><span class="project-cat">Kuwait</span></div>
+          <h3>QuickEats Kuwait</h3>
+          <p>On-demand food delivery app with real-time order tracking, driver dispatch system, and multi-restaurant ordering. Handles 3,000+ orders/day.</p>
+          <div class="project-tech"><span>Kotlin</span><span>Firebase</span><span>Google Maps</span></div>
+        </div>
+      </div>
+
+      <div class="mobile-card fade-in">
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a0a0a,#3a1010)">
+          <div class="phone-mini">
+            <div class="phone-mini-notch"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header theme-red"></div>
+              <div class="phone-mini-row"></div>
+              <div class="phone-mini-row phone-mini-row-short"></div>
+              <div class="phone-mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-body">
+          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Healthcare</span><span class="project-cat">Egypt</span></div>
+          <h3>MedCare Clinics App</h3>
+          <p>Doctor appointment booking and telemedicine app. Video consultations, e-prescriptions, and lab results integration across 50+ clinics in Cairo.</p>
+          <div class="project-tech"><span>Kotlin</span><span>WebRTC</span><span>REST API</span></div>
+        </div>
+      </div>
+
+      <div class="mobile-card fade-in">
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0a1a1a,#0a2a35)">
+          <div class="phone-mini">
+            <div class="phone-mini-notch"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header theme-blue"></div>
+              <div class="phone-mini-row"></div>
+              <div class="phone-mini-row phone-mini-row-short"></div>
+              <div class="phone-mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-body">
+          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">E-Commerce</span><span class="project-cat">Qatar</span></div>
+          <h3>Gulf Mall App</h3>
+          <p>The official mobile app for the Gulf Mall e-commerce platform. Full Arabic/English support, QR code shopping, push notifications, and QNB payment.</p>
+          <div class="project-tech"><span>Kotlin</span><span>MVVM</span><span>Retrofit</span></div>
+        </div>
+      </div>
+
+      <div class="mobile-card fade-in">
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a1a0a,#2a2a10)">
+          <div class="phone-mini">
+            <div class="phone-mini-notch"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header theme-gold"></div>
+              <div class="phone-mini-row"></div>
+              <div class="phone-mini-row phone-mini-row-short"></div>
+              <div class="phone-mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-body">
+          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Events</span><span class="project-cat">Egypt</span></div>
+          <h3>EventZone Egypt</h3>
+          <p>Event ticketing and discovery app for concerts, conferences, and festivals across Egypt. QR ticket scanning, seat selection, and Vodafone Cash payments.</p>
+          <div class="project-tech"><span>Kotlin</span><span>QR Code</span><span>Stripe</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="section-tag">Get In Touch</div>
+      <h3>Ready to Build<br><span style="color:var(--gold2)">Something Great?</span></h3>
+      <p>I'm currently open to new projects. Whether you need a complete website, a mobile app, or both — let's have a conversation about what you're building.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>ibrahim.hany.2016@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+            <span>Cairo, Egypt (Available Remotely)</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⚡</div>
+          <div class="contact-item-text">
+            <strong>Response Time</strong>
+            <span>Within 24 hours</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌍</div>
+          <div class="contact-item-text">
+            <strong>Languages</strong>
+            <span>Arabic & English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>YOUR NAME</label>
+            <input type="text" placeholder="John Smith" />
+          </div>
+          <div class="form-group">
+            <label>YOUR EMAIL</label>
+            <input type="email" placeholder="john@company.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>PROJECT TYPE</label>
+          <select>
+            <option value="">Select a project type…</option>
+            <option>School / Education Website</option>
+            <option>E-Commerce Platform</option>
+            <option>Mobile Application (Android)</option>
+            <option>Business / Corporate Website</option>
+            <option>Custom Web Application</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>TELL ME ABOUT YOUR PROJECT</label>
+          <textarea placeholder="Describe your project, goals, and timeline…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;text-align:center;border:none;cursor:pointer;font-size:1rem;padding:15px">
+          Send Message →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ibrahim Elgohry</div>
+  <div class="footer-copy">© 2024 Ibrahim Elgohry. Senior Software Developer.</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Tab switching
+  function showTab(tab, btn) {
+    document.getElementById('tab-web').style.display = tab === 'web' ? 'block' : 'none';
+    document.getElementById('tab-mobile').style.display = tab === 'mobile' ? 'block' : 'none';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // Re-trigger fade-in for newly visible cards
+    setTimeout(() => {
+      document.querySelectorAll('#tab-' + tab + ' .fade-in').forEach((el, i) => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), i * 100);
+      });
+    }, 50);
+  }
+
+  // Contact form — opens email client with pre-filled message
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name    = form.querySelector('input[type=text]').value.trim();
+    const email   = form.querySelector('input[type=email]').value.trim();
+    const project = form.querySelector('select').value;
+    const message = form.querySelector('textarea').value.trim();
+
+    // Validate
+    if (!name || !email || !message) {
+      showFormFeedback(form, false, '⚠️ Please fill in all required fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showFormFeedback(form, false, '⚠️ Please enter a valid email address.');
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      'Project Inquiry' + (project ? ': ' + project : '') + ' — from ' + name
+    );
+    const body = encodeURIComponent(
+      'Hi Ibrahim,\n\n' +
+      'My name is ' + name + ' and I am reaching out regarding a project.\n\n' +
+      (project ? 'Project Type: ' + project + '\n\n' : '') +
+      'Message:\n' + message + '\n\n' +
+      'Reply to: ' + email + '\n\n' +
+      'Best regards,\n' + name
+    );
+
+    window.location.href = 'mailto:ibrahim.hany.2016@gmail.com?subject=' + subject + '&body=' + body;
+    showFormFeedback(form, true, '✅ Your email client is opening…');
+    form.reset();
+  }
+
+  function showFormFeedback(form, success, msg) {
+    let fb = form.querySelector('.form-feedback');
+    if (!fb) {
+      fb = document.createElement('div');
+      fb.className = 'form-feedback';
+      fb.style.cssText = 'border-radius:8px;padding:12px 16px;font-size:.88rem;font-weight:600;margin-top:4px;';
+      form.appendChild(fb);
+    }
+    fb.textContent = msg;
+    fb.style.background = success ? 'rgba(67,233,123,.12)' : 'rgba(249,115,22,.12)';
+    fb.style.border = success ? '1px solid rgba(67,233,123,.3)' : '1px solid rgba(249,115,22,.3)';
+    fb.style.color = success ? '#43e97b' : '#f97316';
+    clearTimeout(fb._timer);
+    fb._timer = setTimeout(() => fb.remove(), 4000);
+  }
+
+  // Sticky nav shadow
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 20 ? '0 8px 32px rgba(0,0,0,.35)' : 'none';
+  });
+</script>
+</body>
+</html>
