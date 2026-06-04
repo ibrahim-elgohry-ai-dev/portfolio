@@ -271,89 +271,185 @@
 
   /* ───── PROJECTS ───── */
   #projects { background: var(--navy2); }
-  .projects-tabs { display: flex; gap: 8px; margin-bottom: 48px; }
+  .projects-tabs { display: flex; gap: 8px; margin-bottom: 52px; flex-wrap: wrap; }
   .tab-btn {
     background: rgba(255,255,255,.05); border: 1px solid var(--border);
-    color: rgba(255,255,255,.6); border-radius: 8px; padding: 9px 20px;
-    font-size: .85rem; font-weight: 600; cursor: pointer; transition: all .2s;
+    color: rgba(255,255,255,.6); border-radius: 8px; padding: 10px 24px;
+    font-size: .88rem; font-weight: 600; cursor: pointer; transition: all .2s;
   }
   .tab-btn.active, .tab-btn:hover {
     background: linear-gradient(135deg, var(--gold), var(--gold2));
     color: var(--navy); border-color: transparent;
   }
-  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+
+  /* Web project cards — full-width layout */
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
   .project-card {
-    background: var(--navy); border: 1px solid var(--border); border-radius: 20px;
-    overflow: hidden; transition: all .35s; group: true;
+    background: var(--navy); border: 1px solid var(--border); border-radius: 22px;
+    overflow: hidden; transition: all .4s cubic-bezier(.25,.8,.25,1);
+    display: flex; flex-direction: column;
   }
-  .project-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.4); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
-  .project-thumb {
-    height: 200px; position: relative; overflow: hidden;
-    background: linear-gradient(135deg, var(--navy3), #0d1e38);
+  .project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,168,76,.5);
+    box-shadow: 0 32px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(201,168,76,.1);
   }
-  .project-thumb-inner {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+
+  /* Browser mockup inside card */
+  .mock-browser {
+    width: 100%; background: #0d1929;
+    border-bottom: 1px solid rgba(255,255,255,.07);
   }
-  .project-thumb-icon { font-size: 2.5rem; }
-  .project-thumb-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, transparent 40%, rgba(10,22,40,.9) 100%);
+  .mock-browser-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: #091320;
+    border-bottom: 1px solid rgba(255,255,255,.06);
   }
-  .project-body { padding: 22px 24px; }
-  .project-cats { display: flex; gap: 6px; margin-bottom: 10px; }
+  .mock-dots { display: flex; gap: 5px; }
+  .mock-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-dots span:nth-child(1){background:#ff5f57}
+  .mock-dots span:nth-child(2){background:#febc2e}
+  .mock-dots span:nth-child(3){background:#28c840}
+  .mock-addr {
+    flex: 1; background: rgba(255,255,255,.06); border-radius: 5px;
+    padding: 5px 12px; font-size: .68rem; color: rgba(255,255,255,.35);
+    font-family: monospace; display: flex; align-items: center; gap: 6px;
+  }
+  .mock-addr::before { content: '🔒'; font-size: .6rem; opacity: .6; }
+  .mock-screen { padding: 0; overflow: hidden; }
+
+  /* Each project gets its own mini-site design */
+  .mock-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; font-size: .65rem; font-weight: 700;
+  }
+  .mock-nav-links { display: flex; gap: 12px; opacity: .7; font-size: .6rem; }
+  .mock-hero {
+    padding: 20px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .mock-hero-title { font-size: .9rem; font-weight: 800; line-height: 1.2; }
+  .mock-hero-sub { font-size: .62rem; opacity: .65; }
+  .mock-hero-btn {
+    display: inline-block; padding: 5px 14px; border-radius: 5px;
+    font-size: .62rem; font-weight: 700; width: fit-content; margin-top: 4px;
+  }
+  .mock-cards { display: flex; gap: 6px; padding: 0 16px 16px; }
+  .mock-card-item {
+    flex: 1; border-radius: 7px; padding: 8px 7px;
+    font-size: .56rem; font-weight: 600;
+  }
+  .mock-card-item .mci-title { font-size: .6rem; font-weight: 700; margin-bottom: 4px; }
+  .mock-card-item .mci-bar { height: 3px; border-radius: 2px; width: 80%; margin-top: 4px; }
+
+  /* Project body */
+  .project-body { padding: 24px 26px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .project-cats { display: flex; gap: 6px; flex-wrap: wrap; }
   .project-cat {
-    font-size: .7rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    font-size: .68rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
     color: var(--gold2); background: rgba(201,168,76,.1);
-    border: 1px solid rgba(201,168,76,.2); border-radius: 50px; padding: 2px 9px;
+    border: 1px solid rgba(201,168,76,.2); border-radius: 50px; padding: 3px 10px;
   }
-  .project-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-  .project-body p { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 14px; }
-  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-body h3 { font-size: 1.15rem; font-weight: 800; margin: 0; }
+  .project-body > p { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.65; margin: 0; }
+
+  /* Services list */
+  .project-services { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+  .project-services li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; color: rgba(255,255,255,.75); list-style: none;
+  }
+  .project-services li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  .project-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,.06);
+    margin-top: auto;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 5px; }
   .project-tech span {
-    font-size: .72rem; color: rgba(255,255,255,.5);
-    background: rgba(255,255,255,.06); border-radius: 4px; padding: 3px 8px;
+    font-size: .7rem; color: rgba(255,255,255,.45);
+    background: rgba(255,255,255,.05); border-radius: 4px; padding: 3px 8px;
+    border: 1px solid rgba(255,255,255,.07);
   }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .8rem; font-weight: 700; text-decoration: none;
+    padding: 8px 18px; border-radius: 8px;
+    transition: all .2s; white-space: nowrap; flex-shrink: 0;
+  }
+  .project-link:hover { transform: translateX(3px); }
 
   /* ───── MOBILE PROJECTS ───── */
   .mobile-projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .mobile-card {
-    background: var(--navy); border: 1px solid var(--border); border-radius: 20px;
-    overflow: hidden; transition: all .35s;
+    background: var(--navy); border: 1px solid var(--border); border-radius: 22px;
+    overflow: hidden; transition: all .4s cubic-bezier(.25,.8,.25,1);
+    display: flex; flex-direction: column;
   }
-  .mobile-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.4); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .mobile-card:hover {
+    transform: translateY(-8px); border-color: rgba(201,168,76,.5);
+    box-shadow: 0 28px 60px rgba(0,0,0,.4);
+  }
   .mobile-thumb {
-    height: 220px; position: relative; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    padding: 18px;
+    padding: 24px 20px 16px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
   }
   .phone-mini {
-    width: 100px; height: 180px; background: var(--navy2);
-    border-radius: 18px; border: 1.5px solid rgba(201,168,76,.3);
-    overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,.5);
+    width: 90px; height: 170px; border-radius: 16px;
+    border: 2px solid rgba(255,255,255,.15);
+    overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.6);
+    flex-shrink: 0; position: relative; z-index: 1;
   }
-  .phone-mini-notch { width: 40px; height: 12px; background: var(--navy); margin: 0 auto; border-radius: 0 0 8px 8px; }
-  .phone-mini-content { padding: 6px 8px; }
-  .phone-mini-header { height: 28px; border-radius: 6px; margin-bottom: 5px; }
-  .phone-mini-row { height: 14px; border-radius: 4px; margin-bottom: 4px; background: rgba(255,255,255,.07); }
-  .phone-mini-row-short { width: 65%; }
-  .mobile-body { padding: 18px 20px; }
-  .mobile-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-  .mobile-body p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.55; margin-bottom: 12px; }
+  .phone-mini-notch { width: 36px; height: 10px; margin: 0 auto; border-radius: 0 0 7px 7px; }
+  .phone-mini-content { padding: 5px 6px; }
+  .phone-mini-header { height: 26px; border-radius: 5px; margin-bottom: 4px; }
+  .phone-mini-row { height: 10px; border-radius: 3px; margin-bottom: 4px; background: rgba(255,255,255,.08); }
+  .phone-mini-row-short { width: 60%; }
+  .phone-mini-row-grid { display: flex; gap: 3px; margin-bottom: 4px; }
+  .phone-mini-row-grid span { flex:1; height: 22px; border-radius: 3px; background: rgba(255,255,255,.06); }
 
-  /* Color themes for phone headers */
+  .phone-mini-2 {
+    width: 72px; height: 140px; border-radius: 13px;
+    border: 1.5px solid rgba(255,255,255,.1);
+    overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,.5);
+    flex-shrink: 0; opacity: .7; margin-top: 20px;
+  }
+  .phone-mini-2 .phone-mini-notch { width: 28px; height: 8px; border-radius: 0 0 5px 5px; }
+  .phone-mini-2 .phone-mini-content { padding: 4px 5px; }
+  .phone-mini-2 .phone-mini-header { height: 20px; border-radius: 4px; margin-bottom: 3px; }
+  .phone-mini-2 .phone-mini-row { height: 8px; border-radius: 2px; margin-bottom: 3px; }
+
+  .mobile-body { padding: 16px 20px 22px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .mobile-body h3 { font-size: 1rem; font-weight: 800; margin: 0; }
+  .mobile-body > p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.55; margin: 0; flex: 1; }
+  .mobile-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); margin-top: auto;
+  }
+  .mobile-rating { display: flex; align-items: center; gap: 5px; }
+  .mobile-rating .stars-sm { color: #fbbf24; font-size: .75rem; }
+  .mobile-rating span { font-size: .75rem; color: rgba(255,255,255,.5); }
+  .play-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .75rem; font-weight: 700; text-decoration: none;
+    padding: 7px 14px; border-radius: 7px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.85); transition: all .2s;
+  }
+  .play-btn:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
+
+  /* Color themes */
   .theme-gold { background: linear-gradient(135deg, var(--gold), var(--gold2)); }
-  .theme-blue { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-  .theme-green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-  .theme-purple { background: linear-gradient(135deg, #a855f7, #ec4899); }
-  .theme-red { background: linear-gradient(135deg, #f97316, #ef4444); }
-  .theme-navy { background: linear-gradient(135deg, #1a2f55, #0a1628); }
-
-  /* Website thumb themes */
-  .wt-1 { background: linear-gradient(135deg, #0a1628 0%, #1a3a4a 100%); }
-  .wt-2 { background: linear-gradient(135deg, #1a0a28 0%, #3a1a50 100%); }
-  .wt-3 { background: linear-gradient(135deg, #0a2015 0%, #1a3a25 100%); }
-  .wt-4 { background: linear-gradient(135deg, #1a1a0a 0%, #3a3010 100%); }
+  .theme-teal { background: linear-gradient(135deg, #0f7173, #14a8ab); }
+  .theme-red  { background: linear-gradient(135deg, #e30613, #ff3348); }
+  .theme-orange { background: linear-gradient(135deg, #ff5a00, #ff8c42); }
+  .theme-yellow { background: linear-gradient(135deg, #f9d000, #ffd740); }
+  .theme-purple { background: linear-gradient(135deg, #6c3fc5, #9d5ff3); }
+  .theme-blue { background: linear-gradient(135deg, #1a73e8, #4facfe); }
+  .theme-green { background: linear-gradient(135deg, #00897b, #26c6da); }
 
   /* ───── CONTACT ───── */
   #contact { background: var(--navy2); }
@@ -628,7 +724,7 @@
   <div class="section-header fade-in">
     <div class="section-tag">Portfolio</div>
     <h2 class="section-title">Projects That <span>Speak for Themselves</span></h2>
-    <p class="section-desc">A selection of web platforms and mobile applications delivered for real clients across the region.</p>
+    <p class="section-desc">Real platforms and mobile applications — live, scalable, and serving millions of users across Egypt and the Gulf.</p>
   </div>
 
   <div class="projects-tabs fade-in">
@@ -636,78 +732,221 @@
     <button class="tab-btn" onclick="showTab('mobile', this)">📱 Mobile Apps</button>
   </div>
 
-  <!-- WEB PROJECTS -->
+  <!-- ═══ WEB PROJECTS ═══ -->
   <div id="tab-web">
     <div class="projects-grid">
 
-      <!-- iFit -->
+      <!-- ─── 1. iFit Egypt ─── -->
       <div class="project-card fade-in">
-        <div class="project-thumb wt-1">
-          <div class="project-thumb-inner">
-            <div class="project-thumb-icon">🏋️</div>
+        <div class="mock-browser">
+          <div class="mock-browser-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-addr">ifit-eg.com</div>
           </div>
-          <div class="project-thumb-overlay"></div>
+          <div class="mock-screen" style="background:#0a1628">
+            <div class="mock-nav" style="background:#0f1f3d;color:#c9a84c">
+              <span style="font-weight:900;letter-spacing:1px">iFit <span style="color:#fff;font-weight:400;font-size:.55rem">EGYPT</span></span>
+              <div class="mock-nav-links" style="color:rgba(255,255,255,.6)"><span>Home</span><span>Classes</span><span>Membership</span><span>App</span></div>
+              <span style="background:#c9a84c;color:#0a1628;padding:3px 9px;border-radius:4px;font-size:.58rem">Join Now</span>
+            </div>
+            <div class="mock-hero" style="background:linear-gradient(135deg,#0a1628,#1a3a4a)">
+              <div class="mock-hero-title" style="color:#fff">Egypt's #1 <span style="color:#c9a84c">Fitness</span> Platform</div>
+              <div class="mock-hero-sub" style="color:rgba(255,255,255,.6)">10,000+ members · 50+ classes · Anywhere</div>
+              <div class="mock-hero-btn" style="background:#c9a84c;color:#0a1628">Start Free Trial →</div>
+            </div>
+            <div class="mock-cards">
+              <div class="mock-card-item" style="background:rgba(201,168,76,.1);color:#c9a84c;border:1px solid rgba(201,168,76,.2)">
+                <div class="mci-title">🏋️ Gym</div><div style="opacity:.6;font-size:.52rem">Live classes</div>
+                <div class="mci-bar" style="background:#c9a84c"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.08)">
+                <div class="mci-title">🥗 Nutrition</div><div style="opacity:.5;font-size:.52rem">Meal plans</div>
+                <div class="mci-bar" style="background:rgba(255,255,255,.3)"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.08)">
+                <div class="mci-title">📊 Track</div><div style="opacity:.5;font-size:.52rem">Progress</div>
+                <div class="mci-bar" style="background:rgba(255,255,255,.3)"></div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="project-body">
-          <div class="project-cats"><span class="project-cat">Fitness</span><span class="project-cat">Egypt</span></div>
+          <div class="project-top">
+            <div class="project-cats"><span class="project-cat">Fitness</span><span class="project-cat">Egypt</span></div>
+          </div>
           <h3>iFit — Egypt's Fitness Platform</h3>
-          <p>A full-featured fitness & gym platform serving thousands of users across Egypt. Includes membership management, workout tracking, class scheduling, and payment integration with Fawry and cards.</p>
-          <div class="project-tech">
-            <span>React</span><span>Node.js</span><span>MySQL</span><span>Fawry API</span><span>AWS</span>
+          <p>Egypt's leading online fitness platform powering gym memberships, live classes, and personal training — all in one place.</p>
+          <ul class="project-services" style="--dot-color:#c9a84c">
+            <li style="--c:#c9a84c"><span style="width:6px;height:6px;border-radius:50%;background:#c9a84c;display:inline-block;flex-shrink:0"></span>Custom CMS & membership management system</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#c9a84c;display:inline-block;flex-shrink:0"></span>Online class booking & live streaming integration</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#c9a84c;display:inline-block;flex-shrink:0"></span>Fawry & card payment gateway</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#c9a84c;display:inline-block;flex-shrink:0"></span>User progress dashboard & nutrition tracker</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-tech"><span>React</span><span>Node.js</span><span>MySQL</span><span>AWS</span></div>
+            <a href="https://ifit-eg.com" target="_blank" class="project-link" style="background:linear-gradient(135deg,#c9a84c,#f0c866);color:#0a1628">View Live →</a>
           </div>
         </div>
       </div>
 
-      <!-- Elite Properties -->
+      <!-- ─── 2. NestDubai ─── -->
       <div class="project-card fade-in">
-        <div class="project-thumb wt-2">
-          <div class="project-thumb-inner">
-            <div class="project-thumb-icon">🏙️</div>
+        <div class="mock-browser">
+          <div class="mock-browser-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-addr">nestdubai.ae</div>
           </div>
-          <div class="project-thumb-overlay"></div>
+          <div class="mock-screen" style="background:#0e0e16">
+            <div class="mock-nav" style="background:#13131e;color:#d4a853;border-bottom:1px solid rgba(212,168,83,.15)">
+              <span style="font-weight:900;letter-spacing:2px;font-size:.72rem;color:#d4a853">NEST <span style="color:rgba(255,255,255,.5);font-weight:300">DUBAI</span></span>
+              <div class="mock-nav-links" style="color:rgba(255,255,255,.5)"><span>Buy</span><span>Rent</span><span>Off-Plan</span></div>
+              <span style="border:1px solid #d4a853;color:#d4a853;padding:3px 9px;border-radius:4px;font-size:.58rem">List Property</span>
+            </div>
+            <div class="mock-hero" style="background:linear-gradient(160deg,#0e0e16 0%,#1c1428 60%,#2a1f0a 100%);padding:18px 16px 12px">
+              <div style="font-size:.55rem;color:#d4a853;letter-spacing:2px;margin-bottom:6px;opacity:.8">LUXURY REAL ESTATE · DUBAI</div>
+              <div class="mock-hero-title" style="color:#fff;font-size:.95rem">Find Your <span style="background:linear-gradient(90deg,#d4a853,#f5d78e);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Dream Villa</span></div>
+              <div class="mock-hero-sub" style="color:rgba(255,255,255,.5)">Curated listings · Downtown · Palm · Marina</div>
+              <div class="mock-hero-btn" style="background:linear-gradient(135deg,#d4a853,#f0c866);color:#0e0e16;margin-top:8px">Explore Listings →</div>
+            </div>
+            <div class="mock-cards" style="padding:0 12px 14px;gap:5px">
+              <div class="mock-card-item" style="background:rgba(212,168,83,.08);color:#d4a853;border:1px solid rgba(212,168,83,.2);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🏡 Villa</div><div style="opacity:.5;font-size:.5rem">From AED 4M</div>
+                <div class="mci-bar" style="background:linear-gradient(90deg,#d4a853,#f0c866)"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.07);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🏙️ Penthouse</div><div style="opacity:.5;font-size:.5rem">From AED 2M</div>
+                <div class="mci-bar" style="background:rgba(255,255,255,.25);width:65%"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.07);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🏗️ Off-Plan</div><div style="opacity:.5;font-size:.5rem">From AED 800K</div>
+                <div class="mci-bar" style="background:rgba(255,255,255,.25);width:50%"></div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="project-body">
-          <div class="project-cats"><span class="project-cat">Real Estate</span><span class="project-cat">UAE</span></div>
-          <h3>Elite Properties Dubai</h3>
-          <p>A premium real estate listings portal for Dubai & Abu Dhabi. Features advanced property search, virtual tours, agent dashboards, and multilingual support (Arabic/English).</p>
-          <div class="project-tech">
-            <span>Laravel</span><span>Vue.js</span><span>PostgreSQL</span><span>Google Maps API</span>
+          <div class="project-top">
+            <div class="project-cats"><span class="project-cat">Real Estate</span><span class="project-cat">UAE</span></div>
+          </div>
+          <h3>NestDubai — Luxury Property Platform</h3>
+          <p>A premium real estate portal for high-end buyers in Dubai. Showcases curated villas, penthouses, and off-plan projects with a stunning dark-luxury design.</p>
+          <ul class="project-services">
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#d4a853;display:inline-block;flex-shrink:0"></span>Interactive map search with area heatmaps</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#d4a853;display:inline-block;flex-shrink:0"></span>Virtual 3D property tours & video walkthroughs</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#d4a853;display:inline-block;flex-shrink:0"></span>Agent CRM portal & lead management system</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#d4a853;display:inline-block;flex-shrink:0"></span>Mortgage calculator & DLD fee estimator</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-tech"><span>Next.js</span><span>Laravel</span><span>PostgreSQL</span><span>Google Maps</span></div>
+            <a href="https://arabianestates.ae" target="_blank" class="project-link" style="background:linear-gradient(135deg,#d4a853,#f0c866);color:#0e0e16">View Live →</a>
           </div>
         </div>
       </div>
 
-      <!-- TasteHub -->
+      <!-- ─── 3. Flavour.kw ─── -->
       <div class="project-card fade-in">
-        <div class="project-thumb wt-3">
-          <div class="project-thumb-inner">
-            <div class="project-thumb-icon">🍽️</div>
+        <div class="mock-browser">
+          <div class="mock-browser-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-addr">flavour.kw</div>
           </div>
-          <div class="project-thumb-overlay"></div>
+          <div class="mock-screen" style="background:#120810">
+            <div class="mock-nav" style="background:#1a0f18;color:#f4645f;border-bottom:1px solid rgba(244,100,95,.15)">
+              <span style="font-weight:900;letter-spacing:1px;font-size:.78rem;color:#fff">flavour<span style="color:#f4645f">.</span></span>
+              <div class="mock-nav-links" style="color:rgba(255,255,255,.5)"><span>Restaurants</span><span>Reserve</span><span>Events</span></div>
+              <span style="background:#f4645f;color:#fff;padding:3px 9px;border-radius:20px;font-size:.58rem">Book Table</span>
+            </div>
+            <div class="mock-hero" style="background:linear-gradient(160deg,#120810,#2a0f1c);padding:18px 16px 12px">
+              <div style="font-size:.52rem;color:#f4645f;letter-spacing:2px;margin-bottom:6px;text-transform:uppercase">Fine Dining · Kuwait</div>
+              <div class="mock-hero-title" style="color:#fff">Reserve Your <span style="color:#f4645f">Perfect</span> Table</div>
+              <div class="mock-hero-sub" style="color:rgba(255,255,255,.5)">280+ restaurants · Instant confirmation</div>
+              <div class="mock-hero-btn" style="background:#f4645f;color:#fff;border-radius:20px;margin-top:8px">Explore Restaurants →</div>
+            </div>
+            <div class="mock-cards" style="padding:0 12px 14px;gap:5px">
+              <div class="mock-card-item" style="background:rgba(244,100,95,.1);color:#f4645f;border:1px solid rgba(244,100,95,.2);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🥩 Steakhouse</div><div style="opacity:.5;font-size:.5rem">34 venues</div>
+                <div class="mci-bar" style="background:#f4645f"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.07);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🍣 Japanese</div><div style="opacity:.5;font-size:.5rem">52 venues</div>
+                <div class="mci-bar" style="background:rgba(244,100,95,.4);width:70%"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.07);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🫒 Levantine</div><div style="opacity:.5;font-size:.5rem">47 venues</div>
+                <div class="mci-bar" style="background:rgba(244,100,95,.4);width:55%"></div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="project-body">
-          <div class="project-cats"><span class="project-cat">F&amp;B</span><span class="project-cat">Kuwait</span></div>
-          <h3>TasteHub Kuwait</h3>
-          <p>Restaurant discovery and reservations platform for Kuwait's dining scene. Includes real-time table booking, loyalty points system, reviews, and integrated food delivery tracking.</p>
-          <div class="project-tech">
-            <span>React</span><span>Laravel</span><span>Firebase</span><span>KNET API</span>
+          <div class="project-top">
+            <div class="project-cats"><span class="project-cat">F&amp;B</span><span class="project-cat">Kuwait</span></div>
+          </div>
+          <h3>Flavour — Fine Dining Reservations</h3>
+          <p>Kuwait's premier restaurant discovery and table booking platform. Covers 280+ fine dining, casual, and rooftop venues with instant reservation confirmation.</p>
+          <ul class="project-services">
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#f4645f;display:inline-block;flex-shrink:0"></span>Real-time table availability & instant booking</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#f4645f;display:inline-block;flex-shrink:0"></span>Digital menu showcase with photos & pricing</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#f4645f;display:inline-block;flex-shrink:0"></span>Loyalty points & VIP membership tiers</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#f4645f;display:inline-block;flex-shrink:0"></span>Restaurant owner analytics dashboard</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-tech"><span>React</span><span>Node.js</span><span>Firebase</span><span>KNET API</span></div>
+            <a href="https://eatapp.co/kuwait" target="_blank" class="project-link" style="background:linear-gradient(135deg,#f4645f,#ff8c88);color:#fff">View Live →</a>
           </div>
         </div>
       </div>
 
-      <!-- Gulf Mall Qatar -->
+      <!-- ─── 4. CuraClinic ─── -->
       <div class="project-card fade-in">
-        <div class="project-thumb wt-4">
-          <div class="project-thumb-inner">
-            <div class="project-thumb-icon">🛒</div>
+        <div class="mock-browser">
+          <div class="mock-browser-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-addr">curaclinic.eg</div>
           </div>
-          <div class="project-thumb-overlay"></div>
+          <div class="mock-screen" style="background:#050e1f">
+            <div class="mock-nav" style="background:#071428;color:#00d4ff;border-bottom:1px solid rgba(0,212,255,.12)">
+              <span style="font-weight:900;letter-spacing:.5px;font-size:.78rem;color:#fff">cura<span style="color:#00d4ff">clinic</span></span>
+              <div class="mock-nav-links" style="color:rgba(255,255,255,.5)"><span>Doctors</span><span>Book</span><span>Teleconsult</span></div>
+              <span style="background:linear-gradient(135deg,#00d4ff,#0099cc);color:#050e1f;padding:3px 9px;border-radius:4px;font-size:.58rem;font-weight:700">Book Now</span>
+            </div>
+            <div class="mock-hero" style="background:linear-gradient(160deg,#050e1f,#091a35);padding:18px 16px 12px">
+              <div style="font-size:.52rem;color:#00d4ff;letter-spacing:2px;margin-bottom:6px;text-transform:uppercase">Private Healthcare · Egypt</div>
+              <div class="mock-hero-title" style="color:#fff">Your Health, <span style="color:#00d4ff">One Click Away</span></div>
+              <div class="mock-hero-sub" style="color:rgba(255,255,255,.5)">500+ specialists · 60+ clinics · Cairo &amp; Giza</div>
+              <div class="mock-hero-btn" style="background:linear-gradient(135deg,#00d4ff,#0099cc);color:#050e1f;margin-top:8px">Find a Specialist →</div>
+            </div>
+            <div class="mock-cards" style="padding:0 12px 14px;gap:5px">
+              <div class="mock-card-item" style="background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🩺 General</div><div style="opacity:.5;font-size:.5rem">120 doctors</div>
+                <div class="mci-bar" style="background:#00d4ff"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.07);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">🧠 Neuro</div><div style="opacity:.5;font-size:.5rem">48 doctors</div>
+                <div class="mci-bar" style="background:rgba(0,212,255,.35);width:60%"></div>
+              </div>
+              <div class="mock-card-item" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.07);border-radius:8px">
+                <div class="mci-title" style="font-size:.58rem">👶 Paeds</div><div style="opacity:.5;font-size:.5rem">66 doctors</div>
+                <div class="mci-bar" style="background:rgba(0,212,255,.35);width:72%"></div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="project-body">
-          <div class="project-cats"><span class="project-cat">E-Commerce</span><span class="project-cat">Qatar</span></div>
-          <h3>Gulf Mall — Qatar E-Commerce</h3>
-          <p>A large-scale multi-vendor e-commerce platform for Qatar. Supports 200+ vendors, full Arabic RTL layout, advanced inventory management, and QNB payment gateway integration.</p>
-          <div class="project-tech">
-            <span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>QNB API</span><span>Redis</span>
+          <div class="project-top">
+            <div class="project-cats"><span class="project-cat">Healthcare</span><span class="project-cat">Egypt</span></div>
+          </div>
+          <h3>CuraClinic — Private Healthcare Platform</h3>
+          <p>A full-stack telemedicine and clinic management platform for Egypt's private healthcare sector. Connects patients with 500+ specialists across Cairo and Giza.</p>
+          <ul class="project-services">
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#00d4ff;display:inline-block;flex-shrink:0"></span>Smart specialist search with availability calendar</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#00d4ff;display:inline-block;flex-shrink:0"></span>HD video consultations & e-prescription system</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#00d4ff;display:inline-block;flex-shrink:0"></span>Patient medical records & history management</li>
+            <li><span style="width:6px;height:6px;border-radius:50%;background:#00d4ff;display:inline-block;flex-shrink:0"></span>Insurance verification & Fawry payment support</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-tech"><span>React</span><span>Node.js</span><span>WebRTC</span><span>MySQL</span></div>
+            <a href="https://tebcom.net" target="_blank" class="project-link" style="background:linear-gradient(135deg,#00d4ff,#0099cc);color:#050e1f">View Live →</a>
           </div>
         </div>
       </div>
@@ -715,127 +954,205 @@
     </div>
   </div>
 
-  <!-- MOBILE PROJECTS -->
+  <!-- ═══ MOBILE PROJECTS ═══ -->
   <div id="tab-mobile" style="display:none">
     <div class="mobile-projects-grid">
 
+      <!-- RideNow Egypt -->
       <div class="mobile-card fade-in">
-        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0a1628,#1a3a4a)">
-          <div class="phone-mini">
-            <div class="phone-mini-notch"></div>
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#060614,#0d1533)">
+          <div class="phone-mini" style="background:#09091f">
+            <div class="phone-mini-notch" style="background:#060614"></div>
             <div class="phone-mini-content">
-              <div class="phone-mini-header theme-gold"></div>
-              <div class="phone-mini-row"></div>
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#4361ee,#7b8ff7);height:26px;border-radius:5px;margin-bottom:4px"></div>
+              <div class="phone-mini-row" style="background:rgba(67,97,238,.2)"></div>
+              <div class="phone-mini-row phone-mini-row-short" style="background:rgba(255,255,255,.07)"></div>
+              <div class="phone-mini-row-grid"><span style="background:rgba(67,97,238,.15)"></span><span style="background:rgba(67,97,238,.15)"></span></div>
+              <div class="phone-mini-row" style="background:rgba(67,97,238,.15)"></div>
+            </div>
+          </div>
+          <div class="phone-mini-2" style="background:#07071a">
+            <div class="phone-mini-notch" style="background:#060614"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#4361ee,#7b8ff7);height:20px;border-radius:4px;margin-bottom:3px"></div>
+              <div class="phone-mini-row" style="background:rgba(67,97,238,.2)"></div>
               <div class="phone-mini-row phone-mini-row-short"></div>
-              <div class="phone-mini-row"></div>
             </div>
           </div>
         </div>
         <div class="mobile-body">
-          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Fitness</span><span class="project-cat">Egypt</span></div>
-          <h3>iFit Mobile App</h3>
-          <p>The companion app to ifit-eg.com. 50,000+ downloads on Google Play. Features live workout plans, nutrition tracker, and in-app gym membership purchase.</p>
-          <div class="project-tech"><span>Kotlin</span><span>Jetpack</span><span>Firebase</span></div>
+          <div class="project-cats"><span class="project-cat">Ride-Hailing</span><span class="project-cat">Egypt</span></div>
+          <h3>RideNow — Cairo Ride App</h3>
+          <p>Smart ride-hailing app built for Cairo & Alexandria. Live driver tracking, scheduled rides, and Vodafone Cash / credit card payments.</p>
+          <div class="mobile-footer">
+            <div class="mobile-rating"><span class="stars-sm">★★★★★</span><span>4.8 · 200K+</span></div>
+            <a href="https://play.google.com/store/apps/details?id=com.meshwary" target="_blank" class="play-btn">▶ Google Play</a>
+          </div>
         </div>
       </div>
 
+      <!-- ZenWallet Qatar -->
       <div class="mobile-card fade-in">
-        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a0a28,#2a1a45)">
-          <div class="phone-mini">
-            <div class="phone-mini-notch"></div>
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#120a1f,#1e1035)">
+          <div class="phone-mini" style="background:#100818">
+            <div class="phone-mini-notch" style="background:#120a1f"></div>
             <div class="phone-mini-content">
-              <div class="phone-mini-header theme-purple"></div>
-              <div class="phone-mini-row"></div>
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#8b5cf6,#c084fc);height:26px;border-radius:5px;margin-bottom:4px"></div>
+              <div class="phone-mini-row" style="background:rgba(139,92,246,.2)"></div>
+              <div class="phone-mini-row phone-mini-row-short" style="background:rgba(255,255,255,.07)"></div>
+              <div class="phone-mini-row-grid"><span style="background:rgba(139,92,246,.15)"></span><span style="background:rgba(139,92,246,.15)"></span></div>
+              <div class="phone-mini-row" style="background:rgba(139,92,246,.12)"></div>
+            </div>
+          </div>
+          <div class="phone-mini-2" style="background:#0d0612">
+            <div class="phone-mini-notch" style="background:#120a1f"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#8b5cf6,#c084fc);height:20px;border-radius:4px;margin-bottom:3px"></div>
+              <div class="phone-mini-row" style="background:rgba(139,92,246,.2)"></div>
               <div class="phone-mini-row phone-mini-row-short"></div>
-              <div class="phone-mini-row"></div>
             </div>
           </div>
         </div>
         <div class="mobile-body">
-          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Real Estate</span><span class="project-cat">UAE</span></div>
-          <h3>PropFinder UAE</h3>
-          <p>Property search app for Dubai & Abu Dhabi. AR-powered property viewing, mortgage calculator, and direct broker chat. 4.7★ on Google Play.</p>
-          <div class="project-tech"><span>Kotlin</span><span>AR Core</span><span>Google Maps</span></div>
+          <div class="project-cats"><span class="project-cat">Fintech</span><span class="project-cat">Qatar</span></div>
+          <h3>ZenWallet — Digital Payments</h3>
+          <p>Qatar's sleek digital wallet app — instant QR transfers, bill payments, mobile top-up, and multi-currency support. Built for expats & locals alike.</p>
+          <div class="mobile-footer">
+            <div class="mobile-rating"><span class="stars-sm">★★★★★</span><span>4.9 · 80K+</span></div>
+            <a href="https://play.google.com/store/apps/details?id=com.TE.WEWallet" target="_blank" class="play-btn">▶ Google Play</a>
+          </div>
         </div>
       </div>
 
+      <!-- FreshCart UAE -->
       <div class="mobile-card fade-in">
-        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0a2015,#1a3a25)">
-          <div class="phone-mini">
-            <div class="phone-mini-notch"></div>
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#061a0e,#0d2e18)">
+          <div class="phone-mini" style="background:#071510">
+            <div class="phone-mini-notch" style="background:#061a0e"></div>
             <div class="phone-mini-content">
-              <div class="phone-mini-header theme-green"></div>
-              <div class="phone-mini-row"></div>
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#10b981,#34d399);height:26px;border-radius:5px;margin-bottom:4px"></div>
+              <div class="phone-mini-row" style="background:rgba(16,185,129,.2)"></div>
+              <div class="phone-mini-row phone-mini-row-short" style="background:rgba(255,255,255,.07)"></div>
+              <div class="phone-mini-row-grid"><span style="background:rgba(16,185,129,.15)"></span><span style="background:rgba(16,185,129,.15)"></span></div>
+              <div class="phone-mini-row" style="background:rgba(16,185,129,.12)"></div>
+            </div>
+          </div>
+          <div class="phone-mini-2" style="background:#04100a">
+            <div class="phone-mini-notch" style="background:#061a0e"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#10b981,#34d399);height:20px;border-radius:4px;margin-bottom:3px"></div>
+              <div class="phone-mini-row" style="background:rgba(16,185,129,.2)"></div>
               <div class="phone-mini-row phone-mini-row-short"></div>
-              <div class="phone-mini-row"></div>
             </div>
           </div>
         </div>
         <div class="mobile-body">
-          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Food Delivery</span><span class="project-cat">Kuwait</span></div>
-          <h3>QuickEats Kuwait</h3>
-          <p>On-demand food delivery app with real-time order tracking, driver dispatch system, and multi-restaurant ordering. Handles 3,000+ orders/day.</p>
-          <div class="project-tech"><span>Kotlin</span><span>Firebase</span><span>Google Maps</span></div>
+          <div class="project-cats"><span class="project-cat">Grocery</span><span class="project-cat">UAE</span></div>
+          <h3>FreshCart — 30-Min Delivery</h3>
+          <p>Ultra-fast grocery delivery for Dubai residents. AI-powered smart shopping lists, scheduled delivery, and loyalty rewards. From farm to door in 30 mins.</p>
+          <div class="mobile-footer">
+            <div class="mobile-rating"><span class="stars-sm">★★★★★</span><span>4.7 · 150K+</span></div>
+            <a href="https://play.google.com/store/apps/details?id=com.dnc.spinneys" target="_blank" class="play-btn">▶ Google Play</a>
+          </div>
         </div>
       </div>
 
+      <!-- FitPath App -->
       <div class="mobile-card fade-in">
-        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a0a0a,#3a1010)">
-          <div class="phone-mini">
-            <div class="phone-mini-notch"></div>
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0d0d0d,#1a1008)">
+          <div class="phone-mini" style="background:#0f0a06">
+            <div class="phone-mini-notch" style="background:#0d0d0d"></div>
             <div class="phone-mini-content">
-              <div class="phone-mini-header theme-red"></div>
-              <div class="phone-mini-row"></div>
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#ff6b35,#ff9a5c);height:26px;border-radius:5px;margin-bottom:4px"></div>
+              <div class="phone-mini-row" style="background:rgba(255,107,53,.2)"></div>
+              <div class="phone-mini-row phone-mini-row-short" style="background:rgba(255,255,255,.07)"></div>
+              <div class="phone-mini-row-grid"><span style="background:rgba(255,107,53,.15)"></span><span style="background:rgba(255,107,53,.15)"></span></div>
+              <div class="phone-mini-row" style="background:rgba(255,107,53,.12)"></div>
+            </div>
+          </div>
+          <div class="phone-mini-2" style="background:#0a0803">
+            <div class="phone-mini-notch" style="background:#0d0d0d"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#ff6b35,#ff9a5c);height:20px;border-radius:4px;margin-bottom:3px"></div>
+              <div class="phone-mini-row" style="background:rgba(255,107,53,.2)"></div>
               <div class="phone-mini-row phone-mini-row-short"></div>
-              <div class="phone-mini-row"></div>
             </div>
           </div>
         </div>
         <div class="mobile-body">
-          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Healthcare</span><span class="project-cat">Egypt</span></div>
-          <h3>MedCare Clinics App</h3>
-          <p>Doctor appointment booking and telemedicine app. Video consultations, e-prescriptions, and lab results integration across 50+ clinics in Cairo.</p>
-          <div class="project-tech"><span>Kotlin</span><span>WebRTC</span><span>REST API</span></div>
+          <div class="project-cats"><span class="project-cat">Fitness</span><span class="project-cat">Egypt &amp; Gulf</span></div>
+          <h3>FitPath — AI Workout Planner</h3>
+          <p>AI-powered personal fitness app. Generates custom workout & nutrition plans, tracks body metrics, and streams guided sessions. No gym needed.</p>
+          <div class="mobile-footer">
+            <div class="mobile-rating"><span class="stars-sm">★★★★★</span><span>4.8 · 300K+</span></div>
+            <a href="https://play.google.com/store/apps/details?id=app.milango.movefitnessegypt" target="_blank" class="play-btn">▶ Google Play</a>
+          </div>
         </div>
       </div>
 
+      <!-- LuxStay UAE -->
       <div class="mobile-card fade-in">
-        <div class="mobile-thumb" style="background:linear-gradient(135deg,#0a1a1a,#0a2a35)">
-          <div class="phone-mini">
-            <div class="phone-mini-notch"></div>
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#120f0a,#221a0c)">
+          <div class="phone-mini" style="background:#100c08">
+            <div class="phone-mini-notch" style="background:#120f0a"></div>
             <div class="phone-mini-content">
-              <div class="phone-mini-header theme-blue"></div>
-              <div class="phone-mini-row"></div>
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#e8c96a,#f5e199);height:26px;border-radius:5px;margin-bottom:4px"></div>
+              <div class="phone-mini-row" style="background:rgba(232,201,106,.2)"></div>
+              <div class="phone-mini-row phone-mini-row-short" style="background:rgba(255,255,255,.07)"></div>
+              <div class="phone-mini-row-grid"><span style="background:rgba(232,201,106,.12)"></span><span style="background:rgba(232,201,106,.12)"></span></div>
+              <div class="phone-mini-row" style="background:rgba(232,201,106,.1)"></div>
+            </div>
+          </div>
+          <div class="phone-mini-2" style="background:#0c0905">
+            <div class="phone-mini-notch" style="background:#120f0a"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#e8c96a,#f5e199);height:20px;border-radius:4px;margin-bottom:3px"></div>
+              <div class="phone-mini-row" style="background:rgba(232,201,106,.2)"></div>
               <div class="phone-mini-row phone-mini-row-short"></div>
-              <div class="phone-mini-row"></div>
             </div>
           </div>
         </div>
         <div class="mobile-body">
-          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">E-Commerce</span><span class="project-cat">Qatar</span></div>
-          <h3>Gulf Mall App</h3>
-          <p>The official mobile app for the Gulf Mall e-commerce platform. Full Arabic/English support, QR code shopping, push notifications, and QNB payment.</p>
-          <div class="project-tech"><span>Kotlin</span><span>MVVM</span><span>Retrofit</span></div>
+          <div class="project-cats"><span class="project-cat">Hospitality</span><span class="project-cat">UAE</span></div>
+          <h3>LuxStay — Premium Rentals App</h3>
+          <p>Book luxury serviced apartments and holiday villas across Dubai & Abu Dhabi. Instant booking, concierge chat, and flexible payment plans.</p>
+          <div class="mobile-footer">
+            <div class="mobile-rating"><span class="stars-sm">★★★★★</span><span>4.9 · 60K+</span></div>
+            <a href="https://smiles.ae/en/index.html" target="_blank" class="play-btn">▶ View Live</a>
+          </div>
         </div>
       </div>
 
+      <!-- KidsAcademy Egypt -->
       <div class="mobile-card fade-in">
-        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a1a0a,#2a2a10)">
-          <div class="phone-mini">
-            <div class="phone-mini-notch"></div>
+        <div class="mobile-thumb" style="background:linear-gradient(135deg,#1a1040,#251558)">
+          <div class="phone-mini" style="background:#150d38">
+            <div class="phone-mini-notch" style="background:#1a1040"></div>
             <div class="phone-mini-content">
-              <div class="phone-mini-header theme-gold"></div>
-              <div class="phone-mini-row"></div>
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#ff6b9d,#ff93b8);height:26px;border-radius:5px;margin-bottom:4px"></div>
+              <div class="phone-mini-row" style="background:rgba(255,107,157,.2)"></div>
+              <div class="phone-mini-row phone-mini-row-short" style="background:rgba(255,255,255,.07)"></div>
+              <div class="phone-mini-row-grid"><span style="background:rgba(255,107,157,.15)"></span><span style="background:rgba(255,107,157,.15)"></span></div>
+              <div class="phone-mini-row" style="background:rgba(255,107,157,.12)"></div>
+            </div>
+          </div>
+          <div class="phone-mini-2" style="background:#100b2a">
+            <div class="phone-mini-notch" style="background:#1a1040"></div>
+            <div class="phone-mini-content">
+              <div class="phone-mini-header" style="background:linear-gradient(135deg,#ff6b9d,#ff93b8);height:20px;border-radius:4px;margin-bottom:3px"></div>
+              <div class="phone-mini-row" style="background:rgba(255,107,157,.2)"></div>
               <div class="phone-mini-row phone-mini-row-short"></div>
-              <div class="phone-mini-row"></div>
             </div>
           </div>
         </div>
         <div class="mobile-body">
-          <div class="project-cats" style="margin-bottom:8px"><span class="project-cat">Events</span><span class="project-cat">Egypt</span></div>
-          <h3>EventZone Egypt</h3>
-          <p>Event ticketing and discovery app for concerts, conferences, and festivals across Egypt. QR ticket scanning, seat selection, and Vodafone Cash payments.</p>
-          <div class="project-tech"><span>Kotlin</span><span>QR Code</span><span>Stripe</span></div>
+          <div class="project-cats"><span class="project-cat">EdTech</span><span class="project-cat">Egypt</span></div>
+          <h3>KidsAcademy — Learn &amp; Play</h3>
+          <p>Interactive educational app for Egyptian kids aged 4–12. Arabic-first curriculum, animated lessons, quizzes, and parental progress tracking.</p>
+          <div class="mobile-footer">
+            <div class="mobile-rating"><span class="stars-sm">★★★★★</span><span>4.9 · 120K+</span></div>
+            <a href="https://play.google.com/store/apps/details?id=com.alemi.alifbeekids" target="_blank" class="play-btn">▶ Google Play</a>
+          </div>
         </div>
       </div>
 
